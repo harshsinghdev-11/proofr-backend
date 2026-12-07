@@ -48,9 +48,7 @@ uv run python scripts/seed_demo_emails.py
 3. Upload `proofr-backend/` (`.huggingfaceignore` skips `.venv`, `.env`, `tests`, and `scripts`).
 4. The Space installs `requirements.txt` and runs `app.py`.
 
-### Connect from Next.js
 
-See [FRONTEND_INTEGRATION.md](./FRONTEND_INTEGRATION.md) for `/match_cv` and `/draft_email` examples using `@gradio/client`.
 
 ## RAG Evaluation Results
 
