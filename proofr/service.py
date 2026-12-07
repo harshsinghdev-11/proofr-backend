@@ -20,12 +20,24 @@ from proofr.pdf_parser import parse_pdf_to_markdown
 def build_text_from_facts(facts: FactsPacket) -> str:
     """Fallback text representation if extracted PDF text is sparse."""
     parts: list[str] = []
+    if facts.full_name:
+        parts.append(f"Name: {facts.full_name}")
+    if facts.summary:
+        parts.append(f"Summary: {facts.summary}")
+    if facts.roles:
+        parts.append("Roles: " + "; ".join(facts.roles))
     if facts.education:
         parts.append("Education: " + "; ".join(facts.education))
     if facts.companies:
         parts.append("Experience: " + "; ".join(facts.companies))
     if facts.skills:
         parts.append("Skills: " + ", ".join(facts.skills))
+    if facts.projects:
+        parts.append("Projects: " + "; ".join(facts.projects))
+    if facts.certifications:
+        parts.append("Certifications: " + "; ".join(facts.certifications))
+    if facts.achievements:
+        parts.append("Achievements: " + "; ".join(facts.achievements))
     if facts.interests:
         parts.append("Interests: " + ", ".join(facts.interests))
     return "\n".join(parts)
@@ -54,7 +66,7 @@ def match_cv_pdf(
     min_score_val = max(0.0, min(float(min_score), 1.0))
 
     parsed = parse_pdf_to_markdown(pdf_path)
-    facts = extract_facts_from_markdown(parsed.doc_id, parsed.text)
+    facts = extract_facts_from_markdown(parsed.doc_id, parsed.text, links=parsed.links)
     warnings = list(parsed.warnings) + list(facts.warnings)
 
     if facts.is_empty():
@@ -77,6 +89,7 @@ def match_cv_pdf(
         warnings=sorted(set(warnings)),
         embedding_vector=vector,
         model_name=model_name,
+        full_name=facts.full_name,
     )
 
     prefs = MatchPreferences(
@@ -251,11 +264,15 @@ def draft_founder_email(
         raise FileNotFoundError(f"Founder not found: {fid}")
 
     facts_doc = user_doc.get("facts") or {}
-    user_facts: dict[str, list[str]] = {
+    user_facts: dict[str, Any] = {
         "education": list(facts_doc.get("education") or []),
         "companies": list(facts_doc.get("companies") or []),
         "skills": list(facts_doc.get("skills") or []),
         "interests": list(facts_doc.get("interests") or []),
+        "roles": list(facts_doc.get("roles") or []),
+        "projects": list(facts_doc.get("projects") or []),
+        "achievements": list(facts_doc.get("achievements") or []),
+        "summary": str(facts_doc.get("summary") or ""),
     }
     user_profile = UserProfile(
         doc_id=pid,
@@ -267,7 +284,11 @@ def draft_founder_email(
     _, _, details = score_fact_overlap(user_profile, founder.facts)
     evidence = [f"Shared {ftype}: {val}" for ftype, val in details]
 
-    resolved_name = sender_name.strip() or str(user_doc.get("fullName") or "").strip()
+    resolved_name = (
+        sender_name.strip()
+        or str(user_doc.get("fullName") or "").strip()
+        or str(facts_doc.get("fullName") or "").strip()
+    )
     draft = draft_personalized_email(
         user_name=resolved_name,
         user_facts=user_facts,

@@ -55,7 +55,7 @@ def _summarize_list(values: list[str], limit: int = 6) -> str:
 def build_email_prompt_messages(
     *,
     user_name: str,
-    user_facts: dict[str, list[str]],
+    user_facts: dict[str, Any],
     founder: FounderProfile,
     evidence: list[str],
     tone: str = "concise",
@@ -71,13 +71,17 @@ def build_email_prompt_messages(
     )
 
     overlap_text = "; ".join(evidence[:4]) if evidence else "Strong domain and skill alignment"
+    roles_line = _summarize_list(list(user_facts.get("roles") or []), 3)
+    projects_line = _summarize_list(list(user_facts.get("projects") or []), 2)
     user_msg = (
         f"Tone: {tone or 'concise'}\n"
         f"Sender name: {user_name or 'Candidate'}\n"
-        f"Sender skills: {_summarize_list(user_facts.get('skills', []), 8)}\n"
-        f"Sender experience/companies: {_summarize_list(user_facts.get('companies', []), 5)}\n"
-        f"Sender education: {_summarize_list(user_facts.get('education', []), 3)}\n"
-        f"Sender interests: {_summarize_list(user_facts.get('interests', []), 5)}\n\n"
+        f"Sender roles: {roles_line}\n"
+        f"Sender skills: {_summarize_list(list(user_facts.get('skills') or []), 8)}\n"
+        f"Sender experience/companies: {_summarize_list(list(user_facts.get('companies') or []), 5)}\n"
+        f"Sender education: {_summarize_list(list(user_facts.get('education') or []), 3)}\n"
+        f"Sender notable projects: {projects_line}\n"
+        f"Sender interests: {_summarize_list(list(user_facts.get('interests') or []), 5)}\n\n"
         f"Founder name: {founder.full_name}\n"
         f"Founder role & company: {founder.role or 'Founder'} at {founder.company_name}\n"
         f"Company sector: {founder.sector or 'tech'}\n"
@@ -129,7 +133,7 @@ def _clean_placeholders(text: str, founder_name: str) -> str:
 def build_fallback_email(
     *,
     user_name: str,
-    user_facts: dict[str, list[str]],
+    user_facts: dict[str, Any],
     founder: FounderProfile,
     evidence: list[str],
     custom_note: str = "",
@@ -179,7 +183,7 @@ def build_fallback_email(
 def draft_personalized_email(
     *,
     user_name: str,
-    user_facts: dict[str, list[str]],
+    user_facts: dict[str, Any],
     founder: FounderProfile,
     evidence: list[str],
     tone: str = "concise",

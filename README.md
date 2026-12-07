@@ -13,6 +13,8 @@ short_description: Match CV PDFs to startup founders via MongoDB
 
 # Proofr Backend
 
+> **Note:** This repository contains the backend code that talks to the client. For the founder-email pipeline, visit https://github.com/harshsinghdev-11/proofr-assignement-emailengine.
+
 Simple Gradio + MongoDB backend that matches a user's PDF CV to startup founders and drafts personalized outreach emails.
 
 ## Workflow

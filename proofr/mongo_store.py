@@ -57,7 +57,7 @@ def upsert_user_profile(
     profile_id: str,
     source: str,
     file_name: str,
-    facts: dict[str, list[str]],
+    facts: dict[str, Any],
     warnings: list[str],
     embedding_vector: list[float],
     model_name: str = DEFAULT_EMBED_MODEL,
@@ -68,16 +68,32 @@ def upsert_user_profile(
     _ensure_user_indexes(db)
     now = utc_now_iso()
 
+    persisted_facts: dict[str, Any] = {
+        "education": list(facts.get("education") or []),
+        "companies": list(facts.get("companies") or []),
+        "skills": list(facts.get("skills") or []),
+        "interests": list(facts.get("interests") or []),
+        "fullName": str(facts.get("fullName") or full_name or ""),
+        "email": str(facts.get("email") or ""),
+        "phone": str(facts.get("phone") or ""),
+        "location": str(facts.get("location") or ""),
+        "links": list(facts.get("links") or []),
+        "summary": str(facts.get("summary") or ""),
+        "roles": list(facts.get("roles") or []),
+        "projects": list(facts.get("projects") or []),
+        "certifications": list(facts.get("certifications") or []),
+        "achievements": list(facts.get("achievements") or []),
+        "publications": list(facts.get("publications") or []),
+        "languages": list(facts.get("languages") or []),
+        "volunteering": list(facts.get("volunteering") or []),
+        "otherSections": dict(facts.get("otherSections") or {}),
+    }
+
     doc: dict[str, Any] = {
         "profileId": profile_id,
         "source": source,
-        "fullName": full_name,
-        "facts": {
-            "education": list(facts.get("education") or []),
-            "companies": list(facts.get("companies") or []),
-            "skills": list(facts.get("skills") or []),
-            "interests": list(facts.get("interests") or []),
-        },
+        "fullName": full_name or persisted_facts["fullName"],
+        "facts": persisted_facts,
         "warnings": list(warnings),
         "updatedAt": now,
     }
