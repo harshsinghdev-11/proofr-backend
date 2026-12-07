@@ -1,0 +1,24 @@
+[project]
+name = "proofr-backend"
+version = "0.1.0"
+description = "Proofr founder-matching backend using Gradio, SentenceTransformers, and MongoDB"
+readme = "README.md"
+requires-python = ">=3.11,<3.14"
+dependencies = [
+    "pymupdf4llm>=0.0.17",
+    "sentence-transformers>=3.0.0",
+    "pymongo>=4.10.0",
+    "dnspython>=2.7.0",
+    "python-dotenv>=1.0.0",
+    "gradio>=5.0.0",
+    "spaces>=0.30.0",
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=8.0.0",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]

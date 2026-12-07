@@ -1,0 +1,8 @@
+# Production dependencies for Hugging Face Spaces (sdk: gradio, ZeroGPU).
+# gradio, spaces, and torch are preinstalled by the Space SDK — do not pin them here.
+pymupdf4llm>=2.0
+sentence-transformers>=3.0.0
+transformers>=4.45.0
+pymongo>=4.10.0
+dnspython>=2.7.0
+python-dotenv>=1.0.0

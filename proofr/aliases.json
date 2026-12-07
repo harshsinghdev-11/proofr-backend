@@ -1,0 +1,17 @@
+{
+  "schools": {
+    "iit delhi": ["indian institute of technology delhi", "iitd"],
+    "iit bombay": ["indian institute of technology bombay", "iitb"],
+    "bits pilani": ["birla institute of technology and science"]
+  },
+  "skills": {
+    "python": ["py"],
+    "node.js": ["nodejs", "node"],
+    "fastapi": ["fast api"],
+    "javascript": ["js"],
+    "typescript": ["ts"]
+  },
+  "companies": {
+    "razorpay": ["razor pay"]
+  }
+}
